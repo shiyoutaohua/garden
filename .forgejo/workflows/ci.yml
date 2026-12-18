@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: rust@1.100-alpine3.25
+    env:
+      RUSTUP_DIST_SERVER: https://rsproxy.cn
+      RUSTUP_UPDATE_ROOT: https://rsproxy.cn/rustup
+    steps:
+      - run: sed -i 's#cdn.alpinelinux.org#dl-cdn.alpinelinux.org#g' /etc/apk/repositories
+      - run: apk add --no-cache musl-dev curl nodejs
+      - run: rustup component add rustfmt
+      - uses: https://data.forgejo.org/actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: cargo check --workspace
+      - run: cargo fmt --all

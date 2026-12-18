@@ -8,9 +8,7 @@ edition = "2024"
 
 [workspace.dependencies]
 tokio = { version = "1.53", features = ["full", "time"] }
-tokio-stream = "0.1"
 tokio-util = "0.7"
-tokio-metrics = "0.5"
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["local-time"] }
 serde = { version = "1.0", features = ["derive"] }
